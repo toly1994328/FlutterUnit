@@ -34,10 +34,10 @@ FlutterUnit 是一个全平台体验应用，你可以在这里尽情体验 Flut
 
 ```
 ·]>>  flutter --version
-Flutter 3.38.3 • channel stable • https://github.com/flutter/flutter.git
-Framework • revision 19074d12f7 (9 days ago) • 2025-11-20 17:53:13 -0500
-Engine • hash 8bf2090718fea3655f466049a757f823898f0ad1 (revision 13e658725d) (8 days ago) • 2025-11-20 20:19:23.000Z
-Tools • Dart 3.10.1 • DevTools 2.51.1
+Flutter 3.47.9 • channel stable • https://github.com/flutter/flutter.git
+Framework • revision c197ca5199 (7 weeks ago) • 2026-10-29 10:10:20 -0400
+Engine • hash 9e025265bef30b838c0c1b68cad19decf97048f2 (revision 89c39edfdf) (1 months ago) • 2026-10-27 19:51:20.000Z
+Tools • Dart 3.13.7 • DevTools 2.60.0
 ```
 
 #### 构建应用

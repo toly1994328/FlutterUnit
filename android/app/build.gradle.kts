@@ -10,7 +10,9 @@ plugins {
 
 val androidApiLevel = 36
 val keystoreProperties = Properties()
-val keystorePropertiesFile = rootProject.file("key.properties")
+val keystorePropertiesFile = rootProject.file(
+    System.getenv("FLUTTER_UNIT_ANDROID_KEY_PROPERTIES") ?: "key.properties"
+)
 if (keystorePropertiesFile.exists()) {
     keystoreProperties.load(FileInputStream(keystorePropertiesFile))
 }
