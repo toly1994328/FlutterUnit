@@ -11,11 +11,21 @@ permissions:
 
 jobs:
   build-windows:
-    name: Build Windows x64
-    # 固定 VS 2022，避免 windows-latest 升级到 MSVC 14.51 后，
-    # permission_handler_windows 的 experimental/coroutine 兼容性构建失败。
-    runs-on: windows-2022
+    name: Build Windows ${{ matrix.arch }}
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # 固定 VS 2022，避免 windows-latest 升级到 MSVC 14.51 后，
+          # permission_handler_windows 的 experimental/coroutine 兼容性构建失败。
+          - arch: x64
+            runner: windows-2022
+            artifact_suffix: ""
+          - arch: arm64
+            runner: windows-11-arm
+            artifact_suffix: "-arm64"
 
     steps:
       - name: Checkout source
@@ -26,7 +36,14 @@ jobs:
         with:
           flutter-version: 3.47.9
           channel: stable
+          architecture: x64
           cache: true
+          cache-key: "flutter-:os:-:channel:-:version:-${{ matrix.arch }}-:hash:"
+
+      - name: Switch to native ARM64 Dart SDK
+        if: matrix.arch == 'arm64'
+        shell: pwsh
+        run: Remove-Item "$env:FLUTTER_ROOT\bin\cache\engine-dart-sdk.stamp"
 
       - name: Verify Flutter environment
         shell: pwsh
@@ -89,8 +106,8 @@ jobs:
             }
           }
 
-          $artifactBaseName = "FlutterUnit-$version"
-          $releaseDirectory = Join-Path $env:GITHUB_WORKSPACE "build\windows\x64\runner\Release"
+          $artifactBaseName = "FlutterUnit-$version${{ matrix.artifact_suffix }}"
+          $releaseDirectory = Join-Path $env:GITHUB_WORKSPACE "build\windows\${{ matrix.arch }}\runner\Release"
           if (-not (Test-Path $releaseDirectory)) {
             throw "Windows release directory was not generated: $releaseDirectory"
           }
@@ -133,6 +150,7 @@ jobs:
           $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
           & $iscc `
             "/DVersion=${{ steps.package.outputs.version }}" `
+            "/DArch=${{ matrix.arch }}" `
             "windows\installer\flutter_unit.iss"
           if ($LASTEXITCODE -ne 0) {
             throw "Inno Setup compilation failed with exit code $LASTEXITCODE."

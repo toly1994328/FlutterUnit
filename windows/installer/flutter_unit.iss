@@ -1,12 +1,22 @@
 #ifndef Version
   #define Version "0.0.0"
 #endif
+#ifndef Arch
+  #define Arch "x64"
+#endif
+#if Arch == "arm64"
+  #define ArchAllowed "arm64"
+  #define ArtifactSuffix "-arm64"
+#else
+  #define ArchAllowed "x64compatible"
+  #define ArtifactSuffix ""
+#endif
 
 #define MyAppName "FlutterUnit"
 #define MyAppPublisher "张风捷特烈"
 #define MyAppURL "https://github.com/toly1994328/FlutterUnit"
 #define MyAppExeName "flutter_unit.exe"
-#define ReleaseDir "..\..\build\windows\x64\runner\Release"
+#define ReleaseDir "..\..\build\windows\" + Arch + "\runner\Release"
 #define IconFile "..\runner\resources\app_icon.ico"
 
 [Setup]
@@ -20,11 +30,11 @@ AppUpdatesURL={#MyAppURL}/releases
 DefaultDirName={autopf}\{#MyAppName}
 DisableProgramGroupPage=yes
 OutputDir=..\..\build\windows\installer
-OutputBaseFilename=FlutterUnit-{#Version}
+OutputBaseFilename=FlutterUnit-{#Version}{#ArtifactSuffix}
 SetupIconFile={#IconFile}
 UninstallDisplayIcon={app}\{#MyAppExeName}
-ArchitecturesAllowed=x64compatible
-ArchitecturesInstallIn64BitMode=x64compatible
+ArchitecturesAllowed={#ArchAllowed}
+ArchitecturesInstallIn64BitMode={#ArchAllowed}
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
